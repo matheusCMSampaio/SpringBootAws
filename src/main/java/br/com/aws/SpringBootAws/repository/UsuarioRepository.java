@@ -1,0 +1,33 @@
+package br.com.aws.SpringBootAws.repository;
+
+import br.com.aws.SpringBootAws.model.Usuario;
+import org.springframework.stereotype.Repository;
+import software.amazon.awssdk.enhanced.dynamodb.DynamoDbEnhancedClient;
+import software.amazon.awssdk.enhanced.dynamodb.DynamoDbTable;
+import software.amazon.awssdk.enhanced.dynamodb.Key;
+import software.amazon.awssdk.enhanced.dynamodb.TableSchema;
+
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public class UsuarioRepository {
+    private final DynamoDbTable<Usuario> table;
+
+    public UsuarioRepository(DynamoDbEnhancedClient client){
+        this.table = client.table("Usuarios", TableSchema.fromBean(Usuario.class));
+    }
+
+    public Usuario save(Usuario user){
+        table.putItem(user);
+        return user;
+    }
+
+    public Optional<Usuario> findById(String id){
+        return Optional.ofNullable(table.getItem(Key.builder().partitionValue(id).build()));
+    }
+
+    public List<Usuario> findAll(){
+        return table.scan().items().stream().toList();
+    }
+}
