@@ -37,4 +37,7 @@ public class UsuarioRepository {
                 .ignoreNullsMode(IgnoreNullsMode.SCALAR_ONLY));
         return user;
     }
+    public void delete(String id){
+        table.deleteItem(Key.builder().partitionValue(id).build());
+    }
 }

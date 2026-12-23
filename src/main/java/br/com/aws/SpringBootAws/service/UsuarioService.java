@@ -52,6 +52,11 @@ public class UsuarioService {
         return toResponse(repository.update(usuario));
     }
 
+    public void delete(String id){
+        repository.findById(id).orElseThrow(() -> new UsuarioNaoEncontradoException(id));
+
+        repository.delete(id);
+    }
     private UsuarioResponse toResponse(Usuario u){
         return new UsuarioResponse(u.getId(), u.getNome(), u.getEmail());
     }
