@@ -3,6 +3,7 @@ package br.com.aws.SpringBootAws.controller;
 import br.com.aws.SpringBootAws.dto.UsuarioDTO.UsuarioResponse;
 import br.com.aws.SpringBootAws.dto.UsuarioDTO.UsuarioRequest;
 import br.com.aws.SpringBootAws.service.UsuarioService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -32,4 +33,9 @@ public class UsuarioController {
     public List<UsuarioResponse> listar(){
         return service.listar();
     }
+    @PutMapping("/{id}")
+    public UsuarioResponse update(@PathVariable String id,@Valid @RequestBody UsuarioRequest request){
+        return service.update(id, request);
+    }
+
 }

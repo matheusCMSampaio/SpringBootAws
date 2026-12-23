@@ -30,4 +30,9 @@ public class UsuarioRepository {
     public List<Usuario> findAll(){
         return table.scan().items().stream().toList();
     }
+
+    public Usuario update(Usuario user){
+        table.updateItem(user);
+        return user;
+    }
 }

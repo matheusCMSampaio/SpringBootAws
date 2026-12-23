@@ -42,6 +42,16 @@ public class UsuarioService {
         return repository.findAll().stream().map(this::toResponse).toList();
     }
 
+    public UsuarioResponse update(String id, UsuarioRequest request){
+        Usuario usuario = repository.findById(id)
+                .orElseThrow(() -> new UsuarioNaoEncontradoException(id));
+
+        usuario.setNome(request.nome());
+        usuario.setEmail(request.email());
+        usuario.setSenha(passwordEncoder.encode(request.senha()));
+        return toResponse(repository.update(usuario));
+    }
+
     private UsuarioResponse toResponse(Usuario u){
         return new UsuarioResponse(u.getId(), u.getNome(), u.getEmail());
     }
