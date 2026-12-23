@@ -6,6 +6,7 @@ import software.amazon.awssdk.enhanced.dynamodb.DynamoDbEnhancedClient;
 import software.amazon.awssdk.enhanced.dynamodb.DynamoDbTable;
 import software.amazon.awssdk.enhanced.dynamodb.Key;
 import software.amazon.awssdk.enhanced.dynamodb.TableSchema;
+import software.amazon.awssdk.enhanced.dynamodb.model.IgnoreNullsMode;
 
 import java.util.List;
 import java.util.Optional;
@@ -32,7 +33,8 @@ public class UsuarioRepository {
     }
 
     public Usuario update(Usuario user){
-        table.updateItem(user);
+        table.updateItem(b -> b.item(user)
+                .ignoreNullsMode(IgnoreNullsMode.SCALAR_ONLY));
         return user;
     }
 }
